@@ -135,7 +135,7 @@ body {
     align-items: center;
     user-select: none;
     cursor: pointer;
-    transform: scale(1); /* Scale Up or Down the Logo from here */
+    transform: scale(var(--logo-scale)); /* Scale Up or Down the Logo from here */
     transition: border-radius cubic-bezier(0.75, 0, 0.25, 1) 600ms;
 }
 
