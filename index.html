@@ -75,6 +75,23 @@
       <button type="button" id="start-btn" class="primary-btn">Start</button>
       <p id="start-message" class="message-line" aria-live="polite"></p>
     </section>
+
+    <section id="game-screen" class="game-screen" hidden aria-label="Wordle game">
+      <div class="game-bar">
+        <span id="game-info" class="game-info"></span>
+        <button type="button" id="back-btn" class="secondary-btn">Back to menu</button>
+      </div>
+
+      <div id="board" class="board" aria-label="Game board"></div>
+
+      <p id="game-message" class="message-line" aria-live="polite"></p>
+
+      <div id="game-over-actions" class="game-over-actions" hidden>
+        <button type="button" id="play-again-btn" class="primary-btn">Play again</button>
+      </div>
+
+      <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+    </section>
   </main>
 
   <script src="words.js"></script>
