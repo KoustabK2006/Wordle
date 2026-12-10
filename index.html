@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="logo-style.css">
+  <title>Wordle | @KK</title>
+</head>
+<body>
+    <button class="logo">
+      <div class="logo-text">L O T U S</div>
+      <div class="logo-container">
+        <div class="element-container">
+          <div class="logo-element element-left"></div>
+          <div class="logo-element element-mid-left"></div>
+          <div class="logo-element element-mid"></div>
+          <div class="logo-element element-mid-right"></div>
+          <div class="logo-element element-right"></div>
+          <div class="element-circle"></div>
+        </div>
+        <div class="leaf-container">
+          <div class="leaves leaf-1"></div>
+          <div class="leaves leaf-2"></div>
+          <div class="leaves leaf-3"></div>
+          <div class="leaves leaf-4"></div>
+        </div>
+        <div class="element-stick"></div>
+        <div class="status">
+          <div class="all-status youtube-status">
+            <a class="fa-brands fa-youtube" href="https://www.youtube.com/@Lotus_YT_Official" target="_blank"></a>
+          </div>
+          <div class="all-status instagram-status">
+            <a class="fa-brands fa-instagram" href="https://www.instagram.com/ig_lotus_official/" target="_blank"></a>
+          </div>
+          <div class="all-status facebook-status">
+            <a class="fa-brands fa-facebook-f" href="https://www.facebook.com/LotusFacebook" target="_blank"></a>
+          </div>
+          <div class="all-status twitter-status">
+            <a class="fa-brands fa-x-twitter" href="https://x.com/LOTUS_Twitty" target="_blank"></a>
+          </div>
+        </div>
+      </div>
+    </button>
+    
+  <script>
+    const logo = document.querySelector(".logo");
+    const BLOOM_MS = 10000;
+    const UNBLOOM_MS = 4000;
+
+    function cycleBloom(shouldBloom) {
+      logo.classList.toggle("bloomed", shouldBloom);
+        setTimeout(
+          () => cycleBloom(!shouldBloom),
+            shouldBloom ? BLOOM_MS : UNBLOOM_MS,
+        );
+      }
+
+    setTimeout(() => cycleBloom(true), UNBLOOM_MS);
+  </script>
+</body>
+</html>
