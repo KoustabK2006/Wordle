@@ -52,6 +52,31 @@
     </p>
   </header>
 
+  <main class="app">
+    <section id="start-panel" class="start-panel" aria-label="Game setup">
+      <div class="option-group">
+        <p class="option-label">Letters</p>
+        <div class="option-row" id="length-options">
+          <button type="button" class="option-btn" data-length="4" aria-pressed="false">4</button>
+          <button type="button" class="option-btn selected" data-length="5" aria-pressed="true">5</button>
+          <button type="button" class="option-btn" data-length="6" aria-pressed="false">6</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <p class="option-label">Difficulty</p>
+        <div class="option-row" id="difficulty-options">
+          <button type="button" class="option-btn" data-guesses="7" aria-pressed="false">Easy (7)</button>
+          <button type="button" class="option-btn selected" data-guesses="6" aria-pressed="true">Medium (6)</button>
+          <button type="button" class="option-btn" data-guesses="5" aria-pressed="false">Hard (5)</button>
+        </div>
+      </div>
+
+      <button type="button" id="start-btn" class="primary-btn">Start</button>
+      <p id="start-message" class="message-line" aria-live="polite"></p>
+    </section>
+  </main>
+
   <script src="words.js"></script>
   <script src="logic.js"></script>
   <script src="main.js"></script>
