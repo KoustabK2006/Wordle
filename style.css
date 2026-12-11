@@ -161,3 +161,151 @@ a:focus-visible {
   font-weight: 600;
   text-align: center;
 }
+
+.game-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.game-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.secondary-btn {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--text);
+  background: #ffffff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.board {
+  --tile-size: min(
+    3.5rem,
+    calc((min(92vw, 24rem) - (var(--cols) - 1) * 0.3rem) / var(--cols)),
+    calc((42dvh - (var(--rows) - 1) * 0.3rem) / var(--rows))
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.25rem 0;
+}
+
+.board-row {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border: 2px solid var(--tile-border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: calc(var(--tile-size) * 0.5);
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.tile.filled {
+  border-color: var(--text);
+}
+
+.tile.correct {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.tile.present {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #ffffff;
+}
+
+.tile.absent {
+  background: var(--key-absent);
+  border-color: var(--key-absent);
+  color: #ffffff;
+}
+
+.game-over-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.keyboard-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.2rem;
+  border: 1px solid var(--border);
+  background: var(--key-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.key.key-wide {
+  flex: 1.5 1 0;
+  font-size: 0.7rem;
+}
+
+.key.correct {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.key.present {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #ffffff;
+}
+
+.key.absent {
+  background: var(--key-absent);
+  border-color: var(--key-absent);
+  color: #ffffff;
+}

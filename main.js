@@ -111,6 +111,60 @@ function startGame() {
 
   updateGameInfo();
   renderBoard();
+  resetKeyboard();
+}
+
+const KEYBOARD_ROWS = [
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+  ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "BACKSPACE"]
+];
+
+function renderKeyboard() {
+  keyboardEl.textContent = "";
+
+  for (let r = 0; r < KEYBOARD_ROWS.length; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "keyboard-row";
+
+    for (let c = 0; c < KEYBOARD_ROWS[r].length; c++) {
+      const key = KEYBOARD_ROWS[r][c];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key";
+      btn.dataset.key = key;
+
+      if (key === "ENTER" || key === "BACKSPACE") {
+        btn.classList.add("key-wide");
+      }
+
+      if (key === "BACKSPACE") {
+        btn.textContent = "\u232b";
+        btn.setAttribute("aria-label", "Backspace");
+      } else if (key === "ENTER") {
+        btn.textContent = "ENTER";
+        btn.setAttribute("aria-label", "Enter");
+      } else {
+        btn.textContent = key;
+        btn.setAttribute("aria-label", key);
+      }
+
+      rowEl.appendChild(btn);
+    }
+
+    keyboardEl.appendChild(rowEl);
+  }
+}
+
+function resetKeyboard() {
+  const keys = keyboardEl.querySelectorAll(".key");
+  for (let i = 0; i < keys.length; i++) {
+    keys[i].classList.remove("correct", "present", "absent");
+    const key = keys[i].dataset.key;
+    if (key.length === 1) {
+      keys[i].setAttribute("aria-label", key);
+    }
+  }
 }
 
 function backToMenu() {
@@ -140,3 +194,5 @@ difficultyOptions.addEventListener("click", (e) => {
 startBtn.addEventListener("click", startGame);
 backBtn.addEventListener("click", backToMenu);
 playAgainBtn.addEventListener("click", startGame);
+
+renderKeyboard();
