@@ -167,6 +167,105 @@ function resetKeyboard() {
   }
 }
 
+const KEY_PRIORITY = {
+  absent: 1,
+  present: 2,
+  correct: 3
+};
+
+function updateCurrentRow() {
+  const row = boardEl.children[gameState.currentRow];
+  if (!row) return;
+
+  for (let i = 0; i < gameState.length; i++) {
+    const tile = row.children[i];
+    const ch = gameState.currentGuess[i] || "";
+    tile.textContent = ch;
+    tile.classList.toggle("filled", ch !== "");
+  }
+}
+
+function updateKeyColors(guess, statuses) {
+  for (let i = 0; i < guess.length; i++) {
+    const ch = guess[i];
+    const nextStatus = statuses[i];
+    const prevStatus = gameState.keyStatus[ch];
+
+    if (!prevStatus || KEY_PRIORITY[nextStatus] > KEY_PRIORITY[prevStatus]) {
+      gameState.keyStatus[ch] = nextStatus;
+      const keyBtn = keyboardEl.querySelector('.key[data-key="' + ch + '"]');
+      if (keyBtn) {
+        keyBtn.classList.remove("correct", "present", "absent");
+        keyBtn.classList.add(nextStatus);
+        keyBtn.setAttribute("aria-label", ch + ", " + nextStatus);
+      }
+    }
+  }
+}
+
+function submitGuess() {
+  if (gameState.currentGuess.length < gameState.length) {
+    gameMessage.textContent = "Not enough letters";
+    return;
+  }
+
+  const guess = gameState.currentGuess;
+  const statuses = scoreGuess(guess, gameState.secret);
+  const row = boardEl.children[gameState.currentRow];
+
+  for (let i = 0; i < gameState.length; i++) {
+    const tile = row.children[i];
+    tile.classList.add(statuses[i]);
+    tile.setAttribute("aria-label", guess[i] + ", " + statuses[i]);
+  }
+
+  updateKeyColors(guess, statuses);
+
+  const isWin = statuses.every((s) => s === "correct");
+  if (isWin) {
+    const guessesUsed = gameState.currentRow + 1;
+    gameState.isOver = true;
+    gameMessage.textContent =
+      "You won in " + guessesUsed + (guessesUsed === 1 ? " guess!" : " guesses!");
+    gameOverActions.hidden = false;
+    return;
+  }
+
+  gameState.currentRow += 1;
+  gameState.currentGuess = "";
+  updateGameInfo();
+
+  if (gameState.currentRow >= gameState.maxGuesses) {
+    gameState.isOver = true;
+    gameMessage.textContent = "Game over! The word was " + gameState.secret;
+    gameOverActions.hidden = false;
+  }
+}
+
+function handleKey(key) {
+  if (gameScreen.hidden || gameState.isOver) return;
+
+  if (key === "ENTER") {
+    submitGuess();
+    return;
+  }
+
+  if (key === "BACKSPACE") {
+    if (gameState.currentGuess.length > 0) {
+      gameState.currentGuess = gameState.currentGuess.slice(0, -1);
+      gameMessage.textContent = "";
+      updateCurrentRow();
+    }
+    return;
+  }
+
+  if (/^[A-Z]$/.test(key) && gameState.currentGuess.length < gameState.length) {
+    gameState.currentGuess += key;
+    gameMessage.textContent = "";
+    updateCurrentRow();
+  }
+}
+
 function backToMenu() {
   gameScreen.hidden = true;
   startPanel.hidden = false;
@@ -191,8 +290,42 @@ difficultyOptions.addEventListener("click", (e) => {
   startMessage.textContent = "";
 });
 
-startBtn.addEventListener("click", startGame);
-backBtn.addEventListener("click", backToMenu);
-playAgainBtn.addEventListener("click", startGame);
+startBtn.addEventListener("click", () => {
+  startBtn.blur();
+  startGame();
+});
+
+backBtn.addEventListener("click", () => {
+  backBtn.blur();
+  backToMenu();
+});
+
+playAgainBtn.addEventListener("click", () => {
+  playAgainBtn.blur();
+  startGame();
+});
+
+keyboardEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".key");
+  if (!btn) return;
+  btn.blur();
+  handleKey(btn.dataset.key);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (gameScreen.hidden || gameState.isOver) return;
+
+  if (e.key === "Enter") {
+    e.preventDefault();
+    handleKey("ENTER");
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    handleKey("BACKSPACE");
+  } else if (/^[a-zA-Z]$/.test(e.key)) {
+    e.preventDefault();
+    handleKey(e.key.toUpperCase());
+  }
+});
 
 renderKeyboard();
