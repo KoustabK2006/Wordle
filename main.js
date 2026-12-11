@@ -210,6 +210,11 @@ function submitGuess() {
   }
 
   const guess = gameState.currentGuess;
+  if (!isValidWord(guess, getWordList(gameState.length), gameState.length)) {
+    gameMessage.textContent = "Not in word list";
+    return;
+  }
+
   const statuses = scoreGuess(guess, gameState.secret);
   const row = boardEl.children[gameState.currentRow];
 

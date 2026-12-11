@@ -36,6 +36,15 @@ function pickWord(list, length) {
 }
 
 /**
+ * Checks whether a guess exists in the cleaned word database for the given length.
+ */
+function isValidWord(guess, list, length) {
+  if (typeof guess !== "string") return false;
+  const validWords = cleanWordList(list, length);
+  return validWords.includes(guess.toUpperCase());
+}
+
+/**
  * Scores a guess against a secret word using two-pass duplicate handling.
  * Returns an array of "correct", "present", or "absent" for each position.
  */
